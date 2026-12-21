@@ -3,6 +3,7 @@ const fs = require("fs")
 
 const MUSTACHE_MAIN_DIR = "./main.mustache"
 const DATA_DIR = "./data.json"
+const ACTIVITY_GRAPH_DAYS = 31
 const FONT_FAMILY = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
 function readData() {
@@ -160,6 +161,95 @@ ${elements.join("\n")}
   fs.writeFileSync(outFile, svg)
 }
 
+async function fetchDailyContributions(username) {
+  const token = process.env.GITHUB_TOKEN
+  if (!token) {
+    throw new Error("Cannot fetch contributions: GITHUB_TOKEN is not set. Run: GITHUB_TOKEN=$(gh auth token) node index.js")
+  }
+  const query = `query($login: String!) {
+    user(login: $login) {
+      contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } }
+    }
+  }`
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ query, variables: { login: username } }),
+    signal: AbortSignal.timeout(30000),
+  })
+  const body = await response.text()
+  if (!response.ok) {
+    throw new Error(`Cannot fetch contributions for "${username}": GitHub returned HTTP ${response.status}: ${body}. Check GITHUB_TOKEN, then run again.`)
+  }
+  const result = JSON.parse(body)
+  // GraphQL reports query errors with HTTP 200, so the status check above misses them.
+  if (result.errors || !result.data?.user) {
+    throw new Error(`Cannot fetch contributions for "${username}": ${JSON.stringify(result.errors)}. Check "username" in ${DATA_DIR}, then run again.`)
+  }
+  return result.data.user.contributionsCollection.contributionCalendar.weeks
+    .flatMap(function (week) { return week.contributionDays })
+    .map(function (day) { return { date: day.date, count: day.contributionCount } })
+}
+
+function niceAxisStep(maxValue, targetTicks) {
+  const roughStep = Math.max(1, maxValue / targetTicks)
+  const magnitude = 10 ** Math.floor(Math.log10(roughStep))
+  // Contributions are whole numbers, so a 2.5 step is only valid from 25 upward.
+  const multiples = magnitude >= 10 ? [1, 2, 2.5, 5, 10] : [1, 2, 5, 10]
+  return magnitude * multiples.find(function (m) { return m * magnitude >= roughStep })
+}
+
+function generateActivityGraphSvg(outFile, username, days) {
+  const width = 800
+  const height = 300
+  const plot = { left: 60, right: 780, top: 52, bottom: 240 }
+  const maxCount = Math.max(1, ...days.map(function (d) { return d.count }))
+  const step = niceAxisStep(maxCount, 4)
+  const axisMax = Math.ceil(maxCount / step) * step
+
+  const xAt = function (i) { return +(plot.left + (i * (plot.right - plot.left)) / (days.length - 1)).toFixed(1) }
+  const yAt = function (count) { return +(plot.bottom - (count / axisMax) * (plot.bottom - plot.top)).toFixed(1) }
+  const formatDate = function (date) {
+    return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
+  }
+
+  const gridLines = []
+  for (let value = 0; value <= axisMax; value += step) {
+    const y = yAt(value)
+    gridLines.push(`  <line x1="${plot.left}" y1="${y}" x2="${plot.right}" y2="${y}" stroke="#333"/>
+  <text x="${plot.left - 10}" y="${y + 4}" text-anchor="end">${value}</text>`)
+  }
+
+  const labelEvery = 5
+  const dateLabels = days.flatMap(function (day, i) {
+    // Counting back from the end keeps the newest day labelled.
+    if ((days.length - 1 - i) % labelEvery !== 0) return []
+    return [`  <text x="${xAt(i)}" y="${plot.bottom + 22}" text-anchor="middle">${formatDate(day.date)}</text>`]
+  })
+
+  const coordinates = days.map(function (d, i) { return `${xAt(i)},${yAt(d.count)}` })
+  const points = days.map(function (d, i) {
+    return `  <circle cx="${xAt(i)}" cy="${yAt(d.count)}" r="3.5" fill="white"><title>${formatDate(d.date)}: ${d.count}</title></circle>`
+  })
+  const total = days.reduce(function (sum, d) { return sum + d.count }, 0)
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="title desc" font-family="${FONT_FAMILY}" font-size="13" fill="#ccc">
+  <title id="title">${username}'s contribution graph</title>
+  <desc id="desc">${total} contributions from ${formatDate(days[0].date)} to ${formatDate(days.at(-1).date)}. Highest day: ${maxCount}.</desc>
+  <rect width="${width}" height="${height}" fill="black"/>
+  <text x="${width / 2}" y="28" text-anchor="middle" font-size="18" font-weight="600" fill="white">${username}'s Contribution Graph</text>
+${gridLines.join("\n")}
+  <polygon points="${plot.left},${plot.bottom} ${coordinates.join(" ")} ${plot.right},${plot.bottom}" fill="#555" fill-opacity="0.5"/>
+  <polyline points="${coordinates.join(" ")}" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+${points.join("\n")}
+${dateLabels.join("\n")}
+  <text x="${(plot.left + plot.right) / 2}" y="${height - 12}" text-anchor="middle">Days</text>
+  <text transform="translate(16 ${(plot.top + plot.bottom) / 2}) rotate(-90)" text-anchor="middle">Contributions</text>
+</svg>`
+
+  fs.writeFileSync(outFile, svg)
+}
+
 function buildLinkHtml(links) {
   return links.map(function (l) {
     let logo = l.logo || ""
@@ -177,13 +267,12 @@ function buildLinkHtml(links) {
 function loadTemplateData(raw) {
   const lines = raw.typingLines.map(function (l) { return encodeURIComponent(l) }).join(";")
   const typingSvgUrl = `https://readme-typing-svg.demolab.com/?lines=${lines}&font=Fira+Code&size=22&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=800&height=50`
-  const activityGraphUrl = `https://github-readme-activity-graph.vercel.app/graph?username=${raw.username}&theme=high-contrast&hide_border=true&bg_color=000000&color=FFFFFF&line=FFFFFF&point=FFFFFF&area=true&area_color=555555`
   const viewCounterUrl = `https://komarev.com/ghpvc/?username=${raw.username}&style=flat-square&color=000000&label=views`
 
   const professionalHtml = buildLinkHtml(raw.professionalLinks)
   const socialHtml = buildLinkHtml(raw.socialLinks)
 
-  return { ...raw, typingSvgUrl, activityGraphUrl, viewCounterUrl, professionalHtml, socialHtml }
+  return { ...raw, typingSvgUrl, viewCounterUrl, professionalHtml, socialHtml }
 }
 
 function generateFile(outFile, isHtml, raw) {
@@ -193,14 +282,23 @@ function generateFile(outFile, isHtml, raw) {
   fs.writeFileSync(outFile, output)
 }
 
-if (require.main === module) {
+async function main() {
   const raw = readData()
   generateBadgesSvg("badges.svg", raw.badges)
   generateLinksSvg("links-pro.svg", raw.professionalLinks)
   generateLinksSvg("links-social.svg", raw.socialLinks)
   generateFile("README.md", false, raw)
   generateFile("index.html", true, raw)
+  const contributions = await fetchDailyContributions(raw.username)
+  generateActivityGraphSvg("activity-graph.svg", raw.username, contributions.slice(-ACTIVITY_GRAPH_DAYS))
   console.log("Generated all outputs")
+}
+
+if (require.main === module) {
+  main().catch(function (error) {
+    console.error(error)
+    process.exitCode = 1
+  })
 }
 
 module.exports = { generateFile }

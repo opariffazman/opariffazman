@@ -31,6 +31,8 @@ jobs:
 
       - name: Generate README.md and index.html
         run: node index.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit & push changes
         uses: test-room-7/action-update-file@v2.0.0
@@ -39,6 +41,7 @@ jobs:
             README.md
             index.html
             badges.svg
+            activity-graph.svg
             links-pro.svg
             links-social.svg
           commit-msg: "chore: updated README.md [skip ci]"
