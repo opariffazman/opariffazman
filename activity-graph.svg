@@ -1,49 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-labelledby="title desc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#ccc">
   <title id="title">opariffazman's contribution graph</title>
-  <desc id="desc">1525 contributions from Nov 24 to Dec 24. Highest day: 147.</desc>
+  <desc id="desc">1535 contributions from Nov 24 to Dec 24. Highest day: 157.</desc>
   <rect width="800" height="300" fill="black"/>
   <text x="400" y="28" text-anchor="middle" font-size="18" font-weight="600" fill="white">opariffazman's Contribution Graph</text>
   <line x1="60" y1="240" x2="780" y2="240" stroke="#333"/>
   <text x="50" y="244" text-anchor="end">0</text>
-  <line x1="60" y1="177.3" x2="780" y2="177.3" stroke="#333"/>
-  <text x="50" y="181.3" text-anchor="end">50</text>
-  <line x1="60" y1="114.7" x2="780" y2="114.7" stroke="#333"/>
-  <text x="50" y="118.7" text-anchor="end">100</text>
+  <line x1="60" y1="193" x2="780" y2="193" stroke="#333"/>
+  <text x="50" y="197" text-anchor="end">50</text>
+  <line x1="60" y1="146" x2="780" y2="146" stroke="#333"/>
+  <text x="50" y="150" text-anchor="end">100</text>
+  <line x1="60" y1="99" x2="780" y2="99" stroke="#333"/>
+  <text x="50" y="103" text-anchor="end">150</text>
   <line x1="60" y1="52" x2="780" y2="52" stroke="#333"/>
-  <text x="50" y="56" text-anchor="end">150</text>
-  <polygon points="60,240 60,143.5 84,174.8 108,232.5 132,231.2 156,199.9 180,233.7 204,213.7 228,194.9 252,184.9 276,208.7 300,142.2 324,108.4 348,152.3 372,198.6 396,217.4 420,219.9 444,159.8 468,148.5 492,227.5 516,231.2 540,172.3 564,219.9 588,161 612,102.1 636,194.9 660,177.3 684,189.9 708,164.8 732,172.3 756,94.6 780,55.8 780,240" fill="#555" fill-opacity="0.5"/>
-  <polyline points="60,143.5 84,174.8 108,232.5 132,231.2 156,199.9 180,233.7 204,213.7 228,194.9 252,184.9 276,208.7 300,142.2 324,108.4 348,152.3 372,198.6 396,217.4 420,219.9 444,159.8 468,148.5 492,227.5 516,231.2 540,172.3 564,219.9 588,161 612,102.1 636,194.9 660,177.3 684,189.9 708,164.8 732,172.3 756,94.6 780,55.8" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
-  <circle cx="60" cy="143.5" r="3.5" fill="white"><title>Nov 24: 77</title></circle>
-  <circle cx="84" cy="174.8" r="3.5" fill="white"><title>Nov 25: 52</title></circle>
-  <circle cx="108" cy="232.5" r="3.5" fill="white"><title>Nov 26: 6</title></circle>
-  <circle cx="132" cy="231.2" r="3.5" fill="white"><title>Nov 27: 7</title></circle>
-  <circle cx="156" cy="199.9" r="3.5" fill="white"><title>Nov 28: 32</title></circle>
-  <circle cx="180" cy="233.7" r="3.5" fill="white"><title>Nov 29: 5</title></circle>
-  <circle cx="204" cy="213.7" r="3.5" fill="white"><title>Nov 30: 21</title></circle>
-  <circle cx="228" cy="194.9" r="3.5" fill="white"><title>Dec 1: 36</title></circle>
-  <circle cx="252" cy="184.9" r="3.5" fill="white"><title>Dec 2: 44</title></circle>
-  <circle cx="276" cy="208.7" r="3.5" fill="white"><title>Dec 3: 25</title></circle>
-  <circle cx="300" cy="142.2" r="3.5" fill="white"><title>Dec 4: 78</title></circle>
-  <circle cx="324" cy="108.4" r="3.5" fill="white"><title>Dec 5: 105</title></circle>
-  <circle cx="348" cy="152.3" r="3.5" fill="white"><title>Dec 6: 70</title></circle>
-  <circle cx="372" cy="198.6" r="3.5" fill="white"><title>Dec 7: 33</title></circle>
-  <circle cx="396" cy="217.4" r="3.5" fill="white"><title>Dec 8: 18</title></circle>
-  <circle cx="420" cy="219.9" r="3.5" fill="white"><title>Dec 9: 16</title></circle>
-  <circle cx="444" cy="159.8" r="3.5" fill="white"><title>Dec 10: 64</title></circle>
-  <circle cx="468" cy="148.5" r="3.5" fill="white"><title>Dec 11: 73</title></circle>
-  <circle cx="492" cy="227.5" r="3.5" fill="white"><title>Dec 12: 10</title></circle>
-  <circle cx="516" cy="231.2" r="3.5" fill="white"><title>Dec 13: 7</title></circle>
-  <circle cx="540" cy="172.3" r="3.5" fill="white"><title>Dec 14: 54</title></circle>
-  <circle cx="564" cy="219.9" r="3.5" fill="white"><title>Dec 15: 16</title></circle>
-  <circle cx="588" cy="161" r="3.5" fill="white"><title>Dec 16: 63</title></circle>
-  <circle cx="612" cy="102.1" r="3.5" fill="white"><title>Dec 17: 110</title></circle>
-  <circle cx="636" cy="194.9" r="3.5" fill="white"><title>Dec 18: 36</title></circle>
-  <circle cx="660" cy="177.3" r="3.5" fill="white"><title>Dec 19: 50</title></circle>
-  <circle cx="684" cy="189.9" r="3.5" fill="white"><title>Dec 20: 40</title></circle>
-  <circle cx="708" cy="164.8" r="3.5" fill="white"><title>Dec 21: 60</title></circle>
-  <circle cx="732" cy="172.3" r="3.5" fill="white"><title>Dec 22: 54</title></circle>
-  <circle cx="756" cy="94.6" r="3.5" fill="white"><title>Dec 23: 116</title></circle>
-  <circle cx="780" cy="55.8" r="3.5" fill="white"><title>Dec 24: 147</title></circle>
+  <text x="50" y="56" text-anchor="end">200</text>
+  <polygon points="60,240 60,167.6 84,191.1 108,234.4 132,233.4 156,209.9 180,235.3 204,220.3 228,206.2 252,198.6 276,216.5 300,166.7 324,141.3 348,174.2 372,209 396,223.1 420,225 444,179.8 468,171.4 492,230.6 516,233.4 540,189.2 564,225 588,180.8 612,136.6 636,206.2 660,193 684,202.4 708,183.6 732,189.2 756,131 780,92.4 780,240" fill="#555" fill-opacity="0.5"/>
+  <polyline points="60,167.6 84,191.1 108,234.4 132,233.4 156,209.9 180,235.3 204,220.3 228,206.2 252,198.6 276,216.5 300,166.7 324,141.3 348,174.2 372,209 396,223.1 420,225 444,179.8 468,171.4 492,230.6 516,233.4 540,189.2 564,225 588,180.8 612,136.6 636,206.2 660,193 684,202.4 708,183.6 732,189.2 756,131 780,92.4" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="60" cy="167.6" r="3.5" fill="white"><title>Nov 24: 77</title></circle>
+  <circle cx="84" cy="191.1" r="3.5" fill="white"><title>Nov 25: 52</title></circle>
+  <circle cx="108" cy="234.4" r="3.5" fill="white"><title>Nov 26: 6</title></circle>
+  <circle cx="132" cy="233.4" r="3.5" fill="white"><title>Nov 27: 7</title></circle>
+  <circle cx="156" cy="209.9" r="3.5" fill="white"><title>Nov 28: 32</title></circle>
+  <circle cx="180" cy="235.3" r="3.5" fill="white"><title>Nov 29: 5</title></circle>
+  <circle cx="204" cy="220.3" r="3.5" fill="white"><title>Nov 30: 21</title></circle>
+  <circle cx="228" cy="206.2" r="3.5" fill="white"><title>Dec 1: 36</title></circle>
+  <circle cx="252" cy="198.6" r="3.5" fill="white"><title>Dec 2: 44</title></circle>
+  <circle cx="276" cy="216.5" r="3.5" fill="white"><title>Dec 3: 25</title></circle>
+  <circle cx="300" cy="166.7" r="3.5" fill="white"><title>Dec 4: 78</title></circle>
+  <circle cx="324" cy="141.3" r="3.5" fill="white"><title>Dec 5: 105</title></circle>
+  <circle cx="348" cy="174.2" r="3.5" fill="white"><title>Dec 6: 70</title></circle>
+  <circle cx="372" cy="209" r="3.5" fill="white"><title>Dec 7: 33</title></circle>
+  <circle cx="396" cy="223.1" r="3.5" fill="white"><title>Dec 8: 18</title></circle>
+  <circle cx="420" cy="225" r="3.5" fill="white"><title>Dec 9: 16</title></circle>
+  <circle cx="444" cy="179.8" r="3.5" fill="white"><title>Dec 10: 64</title></circle>
+  <circle cx="468" cy="171.4" r="3.5" fill="white"><title>Dec 11: 73</title></circle>
+  <circle cx="492" cy="230.6" r="3.5" fill="white"><title>Dec 12: 10</title></circle>
+  <circle cx="516" cy="233.4" r="3.5" fill="white"><title>Dec 13: 7</title></circle>
+  <circle cx="540" cy="189.2" r="3.5" fill="white"><title>Dec 14: 54</title></circle>
+  <circle cx="564" cy="225" r="3.5" fill="white"><title>Dec 15: 16</title></circle>
+  <circle cx="588" cy="180.8" r="3.5" fill="white"><title>Dec 16: 63</title></circle>
+  <circle cx="612" cy="136.6" r="3.5" fill="white"><title>Dec 17: 110</title></circle>
+  <circle cx="636" cy="206.2" r="3.5" fill="white"><title>Dec 18: 36</title></circle>
+  <circle cx="660" cy="193" r="3.5" fill="white"><title>Dec 19: 50</title></circle>
+  <circle cx="684" cy="202.4" r="3.5" fill="white"><title>Dec 20: 40</title></circle>
+  <circle cx="708" cy="183.6" r="3.5" fill="white"><title>Dec 21: 60</title></circle>
+  <circle cx="732" cy="189.2" r="3.5" fill="white"><title>Dec 22: 54</title></circle>
+  <circle cx="756" cy="131" r="3.5" fill="white"><title>Dec 23: 116</title></circle>
+  <circle cx="780" cy="92.4" r="3.5" fill="white"><title>Dec 24: 157</title></circle>
   <text x="60" y="262" text-anchor="middle">Nov 24</text>
   <text x="180" y="262" text-anchor="middle">Nov 29</text>
   <text x="300" y="262" text-anchor="middle">Dec 4</text>
