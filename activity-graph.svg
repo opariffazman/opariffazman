@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-labelledby="title desc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#ccc">
   <title id="title">opariffazman's contribution graph</title>
-  <desc id="desc">1484 contributions from Nov 26 to Dec 26. Highest day: 157.</desc>
+  <desc id="desc">1492 contributions from Nov 26 to Dec 26. Highest day: 157.</desc>
   <rect width="800" height="300" fill="black"/>
   <text x="400" y="28" text-anchor="middle" font-size="18" font-weight="600" fill="white">opariffazman's Contribution Graph</text>
   <line x1="60" y1="240" x2="780" y2="240" stroke="#333"/>
@@ -13,8 +13,8 @@
   <text x="50" y="103" text-anchor="end">150</text>
   <line x1="60" y1="52" x2="780" y2="52" stroke="#333"/>
   <text x="50" y="56" text-anchor="end">200</text>
-  <polygon points="60,240 60,234.4 84,233.4 108,209.9 132,235.3 156,220.3 180,206.2 204,198.6 228,216.5 252,166.7 276,141.3 300,174.2 324,209 348,223.1 372,225 396,179.8 420,171.4 444,230.6 468,233.4 492,189.2 516,225 540,180.8 564,136.6 588,206.2 612,193 636,202.4 660,183.6 684,189.2 708,131 732,92.4 756,201.5 780,205.2 780,240" fill="#555" fill-opacity="0.5"/>
-  <polyline points="60,234.4 84,233.4 108,209.9 132,235.3 156,220.3 180,206.2 204,198.6 228,216.5 252,166.7 276,141.3 300,174.2 324,209 348,223.1 372,225 396,179.8 420,171.4 444,230.6 468,233.4 492,189.2 516,225 540,180.8 564,136.6 588,206.2 612,193 636,202.4 660,183.6 684,189.2 708,131 732,92.4 756,201.5 780,205.2" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="60,240 60,234.4 84,233.4 108,209.9 132,235.3 156,220.3 180,206.2 204,198.6 228,216.5 252,166.7 276,141.3 300,174.2 324,209 348,223.1 372,225 396,179.8 420,171.4 444,230.6 468,233.4 492,189.2 516,225 540,180.8 564,136.6 588,206.2 612,193 636,202.4 660,183.6 684,189.2 708,131 732,92.4 756,201.5 780,197.7 780,240" fill="#555" fill-opacity="0.5"/>
+  <polyline points="60,234.4 84,233.4 108,209.9 132,235.3 156,220.3 180,206.2 204,198.6 228,216.5 252,166.7 276,141.3 300,174.2 324,209 348,223.1 372,225 396,179.8 420,171.4 444,230.6 468,233.4 492,189.2 516,225 540,180.8 564,136.6 588,206.2 612,193 636,202.4 660,183.6 684,189.2 708,131 732,92.4 756,201.5 780,197.7" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
   <circle cx="60" cy="234.4" r="3.5" fill="white"><title>Nov 26: 6</title></circle>
   <circle cx="84" cy="233.4" r="3.5" fill="white"><title>Nov 27: 7</title></circle>
   <circle cx="108" cy="209.9" r="3.5" fill="white"><title>Nov 28: 32</title></circle>
@@ -45,7 +45,7 @@
   <circle cx="708" cy="131" r="3.5" fill="white"><title>Dec 23: 116</title></circle>
   <circle cx="732" cy="92.4" r="3.5" fill="white"><title>Dec 24: 157</title></circle>
   <circle cx="756" cy="201.5" r="3.5" fill="white"><title>Dec 25: 41</title></circle>
-  <circle cx="780" cy="205.2" r="3.5" fill="white"><title>Dec 26: 37</title></circle>
+  <circle cx="780" cy="197.7" r="3.5" fill="white"><title>Dec 26: 45</title></circle>
   <text x="60" y="262" text-anchor="middle">Nov 26</text>
   <text x="180" y="262" text-anchor="middle">Dec 1</text>
   <text x="300" y="262" text-anchor="middle">Dec 6</text>
